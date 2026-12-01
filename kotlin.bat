@@ -17,9 +17,9 @@
 setlocal
 
 @rem The version of the Kotlin Toolchain distribution to provision and use
-set kotlin_cli_version=0.15.0-dev-4666
+set kotlin_cli_version=0.15.0-dev-4672
 @rem Establish chain of trust from here by specifying the exact checksum of the Kotlin Toolchain distribution to be run
-set kotlin_cli_sha256=a6919ccf0679f189d74e9f2d70064d0d3f5fe618d6e98e1e25151c53274ed665
+set kotlin_cli_sha256=e2ab10cc07cf0023ddaf536c4713f2363b124919d6766db9047e8a3ac2c1fb24
 
 if not defined KOTLIN_CLI_DOWNLOAD_ROOT set KOTLIN_CLI_DOWNLOAD_ROOT=https://packages.jetbrains.team/maven/p/amper/amper
 
