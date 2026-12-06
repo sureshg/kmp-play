@@ -1,13 +1,13 @@
-#!/usr/bin/env -S kotlin -Xplugin=/opt/homebrew/opt/kotlin/libexec/lib/kotlinx-serialization-compiler-plugin.jar
+#!/usr/bin/env -S kotlinr -Xplugin=/Users/sgopal1/.sdkman/candidates/kotlin/current/lib/kotlinx-serialization-compiler-plugin.jar
 // @file:Repository("https://maven.google.com")
-@file:DependsOn("io.ktor:ktor-client-core:3.5.2")
-@file:DependsOn("io.ktor:ktor-client-cio:3.5.2")
-@file:DependsOn("io.ktor:ktor-client-java:3.5.2")
-@file:DependsOn("io.ktor:ktor-client-auth:3.5.2")
-@file:DependsOn("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.12.0-RC")
-@file:DependsOn("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0-RC")
+@file:DependsOn("io.ktor:ktor-client-core:3.6.2")
+@file:DependsOn("io.ktor:ktor-client-cio:3.6.2")
+@file:DependsOn("io.ktor:ktor-client-java:3.6.2")
+@file:DependsOn("io.ktor:ktor-client-auth:3.6.2")
+@file:DependsOn("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+@file:DependsOn("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 @file:DependsOn("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
-@file:DependsOn("org.slf4j:slf4j-simple:2.0.18")
+@file:DependsOn("org.slf4j:slf4j-simple:2.1.0-alpha1")
 @file:DependsOn("com.microsoft.playwright:playwright:1.62.0")
 // @file:Import("common.main.kts")
 

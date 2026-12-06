@@ -24,7 +24,7 @@ settings:
     release: 28
     storeParameterNames: true
     jdk:
-      version: 28
+      version: 29
       distributions: [ oracleOpenJdk, zulu ]
       # selectionMode: javaHome
 
@@ -119,9 +119,10 @@ settings@jvm:
   java:
     compileIncrementally: true
     freeCompilerArgs:
+      - --release=29
+      - --enable-preview
       - -Xlint:all
       - --add-modules=jdk.incubator.vector
-      - --enable-preview
     # annotationProcessing:
     #   processors:
     #     - $libs.google.auto.service
@@ -136,7 +137,7 @@ settings@jvm:
       - -Xwhen-expressions=indy
       # - -Xjvm-enable-preview
       # - -Xjvm-expose-boxed
-      # - -Xjdk-release=27
+      # - -Xjdk-release=29
       # - -Xadd-modules=ALL-MODULE-PATH
       # - -Xmodule-path=
       # - -Xjavac-arguments="--add-exports java.base/sun.nio.ch=ALL-UNNAMED"
