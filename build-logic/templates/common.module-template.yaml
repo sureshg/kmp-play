@@ -3,21 +3,17 @@ repositories:
     url: mavenLocal
     resolve: false
     publish: true
-# - id: kotlin-dev
-#   url: https://packages.jetbrains.team/maven/p/kt/bootstrap
-#
-# - id: mavenCentral
-#   url: https://repo.maven.apache.org/maven2/
-#
-# - id: mavenGoogle
-#   url: https://maven.google.com
-#   resolve: false
-#
-# - id: mavenSnapshot
-#   url: https://central.sonatype.com/repository/maven-snapshots/
-#
-# - id: gradle
-#   url: https://cache-redirector.jetbrains.com/plugins.gradle.org/m2
+  # - id: kotlin-dev
+  #   url: https://packages.jetbrains.team/maven/p/kt/bootstrap
+  # - id: mavenCentral
+  #   url: https://repo.maven.apache.org/maven2/
+  # - id: mavenGoogle
+  #   url: https://maven.google.com
+  #   resolve: false
+  # - id: mavenSnapshot
+  #   url: https://central.sonatype.com/repository/maven-snapshots/
+  # - id: gradle
+  #   url: https://cache-redirector.jetbrains.com/plugins.gradle.org/m2
 
 settings:
   jvm:
@@ -37,24 +33,54 @@ settings:
     allWarningsAsErrors: false
     suppressWarnings: false
     verbose: false
+
     freeCompilerArgs:
-      - -Wextra
+      # Language features
       - -Xcollection-literals
+      - -Xcompanion-blocks-and-extensions
+      - -Xconsistent-data-class-copy-visibility
+      - -Xcontext-sensitive-resolution
       - -Xexpect-actual-classes
+      - -Xexplicit-context-arguments
+      - -Xname-based-destructuring=complete
+      # Warnings & checks
+      - -Wextra
       - -Xreport-all-warnings
       - -Xreturn-value-checker=full
-      - -Xcontext-sensitive-resolution
-      - -Xconsistent-data-class-copy-visibility
-      - -Xname-based-destructuring=complete
-      - -Xexplicit-context-arguments
-      - -Xcompanion-blocks-and-extensions
+      - -Xstrict-equality-for-structural-classes
       # - -XXLanguage:+EagerLambdaAnalysis
-      # - -XXLanguage:+dataObjects
-      # - -Xannotation-target-all
+      # - -Xrender-internal-diagnostic-names
       # - -Xskip-prerelease-check
       # - -Xsuppress-warning=CAN_BE_VAL
-      # - -Xrender-internal-diagnostic-names
       # - -Xwarning-level=UNCHECKED_CAST:error
+
+    optIns:
+      - kotlin.ExperimentalMultiplatform
+      - kotlin.ExperimentalStdlibApi
+      - kotlin.ExperimentalUnsignedTypes
+      - kotlin.concurrent.atomics.ExperimentalAtomicApi
+      - kotlin.contracts.ExperimentalContracts
+      - kotlin.contracts.ExperimentalExtendedContracts
+      - kotlin.text.unicode.ExperimentalUnicodeApi
+      - kotlin.time.ExperimentalTime
+      - kotlin.uuid.ExperimentalUuidApi
+      - kotlinx.coroutines.ExperimentalCoroutinesApi
+      - kotlinx.serialization.ExperimentalSerializationApi
+      # - com.javiersc.kotlin.kopy.KopyOptIn
+      # - io.opentelemetry.kotlin.ExperimentalApi
+
+    ksp:
+      version: 2.3.15
+
+    serialization:
+      enabled: true
+      version: 1.13.0
+
+    rpc:
+      enabled: true
+      version: 0.10.4
+      annotationTypeSafetyEnabled: true
+
     compilerPlugins:
       - id: dev.zacsweers.redacted.compiler
         dependency: $libs.kotlin.redacted.compilerPlugin
@@ -65,42 +91,16 @@ settings:
           unredactedAnnotations: dev/zacsweers/redacted/annotations/Unredacted
       - id: com.javiersc.kotlin.kopy-compiler
         dependency: $libs.kopy.compilerPlugin
-    # - id: io.exoquery.exoquery-plugin
-    #   dependency: $libs.exoquery.compilerPlugin
-    optIns:
-      - kotlin.ExperimentalStdlibApi
-      - kotlin.ExperimentalUnsignedTypes
-      - kotlin.contracts.ExperimentalContracts
-      - kotlin.contracts.ExperimentalExtendedContracts
-      - kotlin.io.encoding.ExperimentalEncodingApi
-      - kotlin.time.ExperimentalTime
-      - kotlinx.coroutines.ExperimentalCoroutinesApi
-      - kotlinx.serialization.ExperimentalSerializationApi
-      - kotlin.ExperimentalMultiplatform
-      - kotlin.uuid.ExperimentalUuidApi
-      - kotlin.concurrent.atomics.ExperimentalAtomicApi
-      # - com.javiersc.kotlin.kopy.KopyOptIn
-      # - io.opentelemetry.kotlin.ExperimentalApi
-
-    serialization:
-      enabled: true
-      version: 1.13.0
-
-    ksp:
-      version: 2.3.13
-
-    rpc:
-      enabled: true
-      version: 0.10.4
-      annotationTypeSafetyEnabled: true
+      # - id: io.exoquery.exoquery-plugin
+      #   dependency: $libs.exoquery.compilerPlugin
 
   publishing:
     enabled: true
-    # artifactId: shared
     group: dev.suresh.amper
+    # artifactId: shared
     version: 1.0.0-SNAPSHOT
-    signArtifacts: true
     publishSources: true
+    signArtifacts: true
     mavenCentral:
       enabled: false
       publishingMode: auto
@@ -116,13 +116,23 @@ settings:
           url: https://www.apache.org/licenses/LICENSE-2.0.txt
 
 settings@jvm:
+  jvm:
+    test:
+      junitPlatformVersion: 6.1.3
+      freeJvmArgs:
+        - --enable-preview
+        - --add-modules=jdk.incubator.vector
+      systemProperties:
+        junit.platform.reporting.open.xml.enabled: "true"
+      # extraEnvironment:
+
   java:
     compileIncrementally: true
     freeCompilerArgs:
       - --release=29
       - --enable-preview
-      - -Xlint:all
       - --add-modules=jdk.incubator.vector
+      - -Xlint:all
     # annotationProcessing:
     #   processors:
     #     - $libs.google.auto.service
@@ -131,58 +141,46 @@ settings@jvm:
 
   kotlin:
     freeCompilerArgs:
-      - -Xno-param-assertions
       - -Xno-call-assertions
+      - -Xno-param-assertions
       - -Xno-receiver-assertions
       - -Xwhen-expressions=indy
+      # - -Xadd-modules=ALL-MODULE-PATH
+      # - -Xjavac-arguments="--add-exports java.base/sun.nio.ch=ALL-UNNAMED"
+      # - -Xjdk-release=29
       # - -Xjvm-enable-preview
       # - -Xjvm-expose-boxed
-      # - -Xjdk-release=29
-      # - -Xadd-modules=ALL-MODULE-PATH
       # - -Xmodule-path=
-      # - -Xjavac-arguments="--add-exports java.base/sun.nio.ch=ALL-UNNAMED"
     # ksp:
-    #  processors:
-    #    - $libs.ksp.auto.service
-
-  jvm:
-    test:
-      junitPlatformVersion: 6.1.3
-      freeJvmArgs:
-        - --enable-preview
-        - --add-modules=jdk.incubator.vector
-        - -Djunit.platform.reporting.open.xml.enabled=true
-    # systemProperties:
-    # extraEnvironment
+    #   processors:
+    #     - $libs.ksp.auto.service
 
 settings@native:
   kotlin:
     debug: false
+    optimization: true
     optIns:
-      - kotlinx.cinterop.ExperimentalForeignApi
       - kotlin.experimental.ExperimentalNativeApi
-  # freeCompilerArgs:
-  #   - -Xoverride-konan-properties=dependenciesUrl=https://your-artifactory/artifactory/kotlin-native-remote
+      - kotlinx.cinterop.ExperimentalForeignApi
+    # freeCompilerArgs:
+    #   - -Xoverride-konan-properties=dependenciesUrl=https://your-artifactory/artifactory/kotlin-native-remote
 
 settings@linux:
   kotlin:
+    linkerOptions:
+      - "-Wl,--as-needed"
+      - "-Wl,-Bstatic"
+      - "-lz"
+      - "-Wl,-Bdynamic"
     # freeCompilerArgs:
     #   - -Xbinary=sourceInfoType=libbacktrace
-    linkerOptions: [
-      "-Wl,--as-needed",
-      "-Wl,-Bstatic",
-      "-lz",
-      "-Wl,-Bdynamic"
-    ]
 
 settings@web:
   kotlin:
-    freeCompilerArgs:
-      - -Xwasm-use-new-exception-proposal
+    jsPlainObjects: enabled
     optIns:
       - kotlin.js.ExperimentalJsExport
       - kotlin.js.ExperimentalWasmJsInterop
-    jsPlainObjects: enabled
 
 test-settings:
   kotlin:
@@ -191,8 +189,8 @@ test-settings:
       functions:
         - kotlin.assert
         - kotlin.require
+        - kotlin.test.assertNull
         - kotlin.test.assertTrue
         - kotlin.test.assertEquals
-        - kotlin.test.assertNull
         - kotlin.test.assertContentEquals
 
