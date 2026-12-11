@@ -8,6 +8,10 @@ settings:
   ktor:
     version: 3.6.2
     enabled: true
+    openApi:
+      enabled: true
+      codeInference: true
+      onlyCommented: false
   jvm:
     mainClass: AppKt
 
