@@ -41,6 +41,7 @@ download_url=$(curl -sSL "https://jdk.java.net/$jdk_version" | grep -m1 -Eioh "h
 openjdk_file="${download_url##*/}"
 
 # Download the OpenJDK EA build
+mkdir -p "$HOME/install/openjdk"
 pushd "$HOME/install/openjdk" >/dev/null
 echo "Openjdk-$jdk_version file: $openjdk_file"
 echo "Downloading $download_url ..."
@@ -57,8 +58,8 @@ fi
 # Install OpenJDK using sdkman
 sdkman_id="openjdk-ea"
 echo "Installing $jdk_dir ..."
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk rm java "$sdkman_id"
+source "${SDKMAN_DIR:-$HOME/.sdkman}/bin/sdkman-init.sh"
+sdk rm java "$sdkman_id" 2>/dev/null || true
 sdk i java "$sdkman_id" "$jdk_dir/Contents/Home"
 popd >/dev/null
 
