@@ -91,6 +91,8 @@ settings:
           unredactedAnnotations: dev/zacsweers/redacted/annotations/Unredacted
       - id: com.javiersc.kotlin.kopy-compiler
         dependency: $libs.kopy.compilerPlugin
+      - id: kotlinx.library.watchdog
+        dependency: $libs.kotlinx.api.watchdog
       # - id: io.exoquery.exoquery-plugin
       #   dependency: $libs.exoquery.compilerPlugin
 

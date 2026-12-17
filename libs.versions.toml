@@ -25,6 +25,7 @@ kotlinx-reflect-lite           = "1.2.0-RC"
 kotlin-lincheck                = "4.0"
 kotlin-wrappers                = "2026.12.2"
 kotlin-redacted                = "1.19.1"
+kotlinx-api-watchdog           = "0.3.1"
 kotlin-serviceloader           = "0.0.24"
 kotlinx-multik                 = "0.3.1"
 kstats                         = "0.5.0"
@@ -280,6 +281,7 @@ kstats-core                          = { module = "org.oremif:kstats-core"      
 kotlin-ksp-api                       = { module = "com.google.devtools.ksp:symbol-processing-api"                        , version.ref = "kotlin-ksp"}
 kotlin-redacted-annotations          = { module = "dev.zacsweers.redacted:redacted-compiler-plugin-annotations"          , version.ref = "kotlin-redacted"}
 kotlin-redacted-compilerPlugin       = { module = "dev.zacsweers.redacted:redacted-compiler-plugin"                      , version.ref = "kotlin-redacted"}
+kotlinx-api-watchdog                 = { module = "org.jetbrains.kotlinx:library-api-watchdog-compiler-plugin"           , version.ref = "kotlinx-api-watchdog"}
 kotlin-cryptography-core             = { module = "dev.whyoleg.cryptography:cryptography-core"                           , version.ref = "kotlin-cryptography"}
 kotlin-cryptography-random           = { module = "dev.whyoleg.cryptography:cryptography-random"                         , version.ref = "kotlin-cryptography"}
 kotlin-cryptography-optimal          = { module = "dev.whyoleg.cryptography:cryptography-provider-optimal"               , version.ref = "kotlin-cryptography"}
