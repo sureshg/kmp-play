@@ -1,9 +1,9 @@
 #!/usr/bin/env -S kotlinr -Xplugin=/Users/sgopal1/.sdkman/candidates/kotlin/current/lib/kotlinx-serialization-compiler-plugin.jar
 // @file:Repository("https://maven.google.com")
-@file:DependsOn("io.ktor:ktor-client-core:3.6.2")
-@file:DependsOn("io.ktor:ktor-client-cio:3.6.2")
-@file:DependsOn("io.ktor:ktor-client-java:3.6.2")
-@file:DependsOn("io.ktor:ktor-client-auth:3.6.2")
+@file:DependsOn("io.ktor:ktor-client-core:3.6.3")
+@file:DependsOn("io.ktor:ktor-client-cio:3.6.3")
+@file:DependsOn("io.ktor:ktor-client-java:3.6.3")
+@file:DependsOn("io.ktor:ktor-client-auth:3.6.3")
 @file:DependsOn("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 @file:DependsOn("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 @file:DependsOn("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
