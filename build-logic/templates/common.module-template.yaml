@@ -70,7 +70,7 @@ settings:
       # - io.opentelemetry.kotlin.ExperimentalApi
 
     ksp:
-      version: 2.3.15
+      version: 2.3.16
 
     serialization:
       enabled: true
