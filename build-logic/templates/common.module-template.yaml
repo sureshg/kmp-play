@@ -43,6 +43,7 @@ settings:
       - -Xexpect-actual-classes
       - -Xexplicit-context-arguments
       - -Xname-based-destructuring=complete
+      - -Xfull-value-classes
       # Warnings & checks
       - -Wextra
       - -Xreport-all-warnings
