@@ -9,7 +9,7 @@ settings:
     version: 3.6.3
     enabled: true
     openApi:
-      enabled: true
+      enabled: false
       codeInference: true
       onlyCommented: false
   jvm:

@@ -17,7 +17,6 @@ dependencies:
   - $libs.qxotic.jam.vector
   - $libs.slf4j.simple
   - $libs.lumis
-  - $libs.exoquery.runner.jdbc
 
 test-dependencies:
   - $libs.kotlin.lincheck

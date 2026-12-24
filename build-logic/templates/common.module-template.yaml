@@ -25,7 +25,7 @@ settings:
       # selectionMode: javaHome
 
   kotlin:
-    version: 2.5.0
+    version: 2.5.20-Beta1
     languageVersion: 2.5
     apiVersion: 2.5
     explicitApi: disable
@@ -90,12 +90,10 @@ settings:
           replacementString: "█"
           redactedAnnotations: dev/zacsweers/redacted/annotations/Redacted
           unredactedAnnotations: dev/zacsweers/redacted/annotations/Unredacted
-      - id: com.javiersc.kotlin.kopy-compiler
-        dependency: $libs.kopy.compilerPlugin
-      - id: kotlinx.library.watchdog
-        dependency: $libs.kotlinx.api.watchdog
-      # - id: io.exoquery.exoquery-plugin
-      #   dependency: $libs.exoquery.compilerPlugin
+    # - id: com.javiersc.kotlin.kopy-compiler
+    #   dependency: $libs.kopy.compilerPlugin
+    # - id: kotlinx.library.watchdog
+    #   dependency: $libs.kotlinx.api.watchdog
 
   publishing:
     enabled: true
