@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalForeignApi::class)
-
 import dev.suresh.custom.*
 import kotlinx.cinterop.*
 import libcurl.*
