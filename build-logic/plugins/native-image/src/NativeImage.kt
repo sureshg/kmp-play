@@ -39,7 +39,6 @@ fun buildNativeImage(
     add(mainClass)
     add("-o")
     add(output.toString())
-    add("--no-fallback")
     addAll(additionalArgs)
   }
 

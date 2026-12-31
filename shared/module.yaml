@@ -28,7 +28,6 @@ dependencies:
   - $libs.kotlinx.io.core: exported
   - $libs.kotlinx.serialization.json: exported
   - $libs.kotlinx.serialization.json.io: exported
-  - $libs.kotlin.retry: exported
   - $libs.kotlin.logging: exported
   - $libs.ktor.client.core: exported
   - $libs.ktor.client.engine.defaults: exported
@@ -40,20 +39,20 @@ dependencies:
   - $libs.ktor.client.serialization: exported
   - $libs.ktor.client.websockets: exported
   - $libs.ktor.serialization.json: exported
-  - $libs.ajalt.clikt: exported
-  - $libs.ajalt.clikt.markdown: exported
-  - $libs.kotlinx.schema.generator.json: exported
   - $libs.kotlin.redacted.annotations: exported
   - $libs.kopy.runtime: exported
+  # - $libs.kotlin.retry: exported
+  # - $libs.ajalt.clikt: exported
+  # - $libs.ajalt.clikt.markdown: exported
 
 dependencies@jvm:
   - $libs.slf4j.api: exported
-  - $libs.kotlinx.coroutines.slf4j: exported
-  - $libs.jspecify: exported
   - $libs.ktor.client.java: exported
   - $libs.ayza: exported
   - $libs.certkit: exported
   - $libs.google.auto.annotations: compile-only
+  # - $libs.kotlinx.coroutines.slf4j: exported
+  # - $libs.jspecify: exported
 
 dependencies@native:
   - $libs.ktor.client.curl: exported

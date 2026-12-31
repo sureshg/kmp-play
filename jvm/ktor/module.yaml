@@ -38,13 +38,12 @@ plugins:
       - --enable-preview
       - --future-defaults=all
       - --enable-native-access=ALL-UNNAMED
-      - -H:MaxHeapSize=64m
-      - -H:+UnlockExperimentalVMOptions
-      - -H:+ReportExceptionStackTraces
-      - -H:+StrictRuntimeJavaOptions
+      - --initialize-at-run-time=io.netty
+      - -march=native
       - -Werror
-      - -O3
-      - -march=compatibility
+      # - -O3
+      # - -H:+UnlockExperimentalVMOptions
+      # - -H:+StrictRuntimeJavaOptions
       # - -H:+RuntimeClassLoading
       # - -H:+GraalJITCompileAtRuntime
       # - --enable-monitoring=heapdump,jfr,jvmstat,threaddump,nmt,jcmd

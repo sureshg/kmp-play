@@ -17,6 +17,7 @@ dependencies:
   - $libs.qxotic.jam.vector
   - $libs.slf4j.simple
   - $libs.lumis
+  - $libs.kotlinx.schema.generator.json
 
 test-dependencies:
   - $libs.kotlin.lincheck
